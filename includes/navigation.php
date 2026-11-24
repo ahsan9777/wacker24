@@ -141,6 +141,7 @@ if (isset($_SESSION["utype_id"]) && $_SESSION['utype_id'] == 4) {
                     }
                 }
                 ?>
+                <li><a title="Blog" href="blog">Blog</a></li>
                 <li><a href="kostenlose-produktgeschenke" class="green"><b>Gratis</b></a></li>
                 <li><a title="Angebote & Aktionen" href="angebote-aktionen" class="nav_sale">Angebote & Aktionen</a></li>
             </ul>

@@ -111,6 +111,9 @@ RewriteRule ^abmelden? logout.php [L]
 RewriteRule ^vertrag-widerrufen/([0-9]+)?$ return_request.php?op=$1 [L]
 RewriteRule ^vertrag-widerrufen? return_request.php [L]
 RewriteRule ^kostenlose-produktgeschenke? free_products.php [L]
+RewriteRule ^blog/kategorie/([^/]+)/?$ blogs.php?bcat_slug=$1 [L,QSA]
+RewriteRule ^blog/([^/]+)/?$ blog_detail.php?blog_slug=$1 [L,QSA]
+RewriteRule ^blog/?$ blogs.php [L,QSA]
 
 
 RewriteRule ^kategorie/([0-9]+)/(.*)?$ product_category.php?page=$1&cat_params_one=$2 [L]
@@ -141,19 +144,19 @@ RewriteCond %{REQUEST_FILENAME} !-d
 # Case: product has numeric type and extra params
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_URI} !\.(css|js|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot|mp4|map)$ [NC]
+RewriteCond %{REQUEST_URI} !\.(css|js|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot|mp4|map|txt|xml|json)$ [NC]
 RewriteRule ^([0-9]+)/(.+)$ product_detail.php?ci_type=$1&product_params=$2 [L,QSA]
 
 # Case: product slug + numeric ID
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_URI} !\.(css|js|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot|mp4|map)$ [NC]
+RewriteCond %{REQUEST_URI} !\.(css|js|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot|mp4|map|txt|xml|json)$ [NC]
 RewriteRule ^(.+)/([0-9]+)$ product_detail.php?product_params=$1&op=$2 [L,QSA]
 
 # Catch-all fallback → treat as product
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_URI} !\.(css|js|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot|mp4|map)$ [NC]
+RewriteCond %{REQUEST_URI} !\.(css|js|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot|mp4|map|txt|xml|json)$ [NC]
 RewriteRule ^(.+)$ product_detail.php?product_params=$1 [L,QSA]
 
 # END OF RULE 1

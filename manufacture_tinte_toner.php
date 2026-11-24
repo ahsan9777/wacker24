@@ -22,7 +22,7 @@ if (mysqli_num_rows($rs) > 0) {
 		$manf_showhome = $row->manf_showhome;
 		$manufacture_data[$i][] = array(
 			"manf_title" => $manf_name,
-			"manf_name_params" => $GLOBALS['siteURL'] . "tint-toner/" . $manf_name_params
+			"manf_name_params" => $GLOBALS['siteURL'] . "tinte-toner/" . $manf_name_params
 		);
 		if ($manf_showhome > 0) {
 			$manufacture_image_url[] = array(

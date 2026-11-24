@@ -195,6 +195,68 @@ include("includes/php_includes_top.php");
 						</div>
 					</div>
 					<div class="hm_section_2">
+						<?php
+						$QueryHomeBlogs = "SELECT blg.*, bcat.bcat_title_de AS bcat_title FROM blogs AS blg LEFT OUTER JOIN blog_category AS bcat ON bcat.bcat_id = blg.bcat_id WHERE blg.blog_status = '1' AND blg.blog_featured = '1' ORDER BY blg.blog_orderby ASC, blg.blog_id DESC LIMIT 4";
+						$rsHomeBlogs = mysqli_query($GLOBALS['conn'], $QueryHomeBlogs);
+						if ($rsHomeBlogs && mysqli_num_rows($rsHomeBlogs) > 0) {
+						?>
+							<style>
+								.hm_blog_grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; padding: 15px 10px 25px; text-align: left; }
+								.hm_blog_card { background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid rgba(0,0,0,0.07); box-shadow: 0 2px 10px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+								.hm_blog_card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+								.hm_blog_img { position: relative; width: 100%; height: 400px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+								.hm_blog_img img { width: 100%; height: 100%; object-fit: cover; padding: 14px; box-sizing: border-box; }
+								.hm_blog_badge { position: absolute; top: 12px; left: 12px; background: #232f3e; color: #fff; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
+								.hm_blog_body { padding: 18px 20px; display: flex; flex-direction: column; flex: 1; }
+								.hm_blog_date { font-size: 12px; color: #545b62; margin-bottom: 6px; }
+								.hm_blog_title { font-size: 18px; font-weight: 700; color: #232f3e; margin: 0 0 10px; line-height: 1.35; }
+								.hm_blog_title a { color: inherit; text-decoration: none; }
+								.hm_blog_title a:hover { color: #e47911; }
+								.hm_blog_excerpt { font-size: 14px; color: #555; line-height: 1.55; margin-bottom: 14px; flex: 1; }
+								.hm_blog_more { font-size: 14px; font-weight: 700; color: #232f3e; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+								.hm_blog_more:hover { color: #e47911; }
+								.sr_only_text { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+								@media screen and (max-width: 1024px) { .hm_blog_grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+								@media screen and (max-width: 650px) { .hm_blog_grid { grid-template-columns: minmax(0, 1fr); } }
+							</style>
+							<div class="hm_section_3">
+								<div class="gerenric_white_box">
+									<div class="hm_blog_grid">
+										<?php
+										while ($hBlog = mysqli_fetch_object($rsHomeBlogs)) {
+											$hb_img = "files/no_img_1.jpg";
+											if (!empty($hBlog->blog_image) && file_exists("files/blog/" . $hBlog->blog_image)) {
+												$hb_img = "files/blog/" . $hBlog->blog_image;
+											}
+											$hb_img_opt = get_optimized_image($hb_img, 400, 78);
+											$hb_url = "blog/" . $hBlog->blog_slug;
+											$hb_plain = trim(strip_tags(html_entity_decode($hBlog->blog_details_de, ENT_QUOTES, 'UTF-8')));
+											$hb_excerpt = mb_strlen($hb_plain) > 130 ? mb_substr($hb_plain, 0, 130) . "..." : $hb_plain;
+											$hb_date = !empty($hBlog->blog_cdate) ? date("d.m.Y", strtotime($hBlog->blog_cdate)) : "";
+										?>
+											<div class="hm_blog_card">
+												<div>
+													<a href="<?php print($hb_url); ?>" title="<?php print(htmlspecialchars($hBlog->blog_title_de)); ?>" class="hm_blog_img">
+														<?php if (!empty($hBlog->bcat_title)) { ?>
+															<span class="hm_blog_badge"><?php print($hBlog->bcat_title); ?></span>
+														<?php } ?>
+														<img class="js_lazy_img" data-src="<?php print($hb_img_opt); ?>" width="340" height="400" alt="<?php print(htmlspecialchars($hBlog->blog_title_de)); ?>">
+													</a>
+													<div class="hm_blog_body">
+														<?php if (!empty($hb_date)) { ?>
+															<div class="hm_blog_date"><i class="fa fa-calendar"></i> <?php print($hb_date); ?></div>
+														<?php } ?>
+														<h3 class="hm_blog_title"><a href="<?php print($hb_url); ?>"><?php print($hBlog->blog_title_de); ?></a></h3>
+														<div class="hm_blog_excerpt"><?php print($hb_excerpt); ?></div>
+														<a href="<?php print($hb_url); ?>" class="hm_blog_more" aria-label="Weiterlesen: <?php print(htmlspecialchars($hBlog->blog_title_de)); ?>">Weiterlesen<span class="sr_only_text">: <?php print(htmlspecialchars($hBlog->blog_title_de)); ?></span> <i class="fa fa-arrow-right"></i></a>
+													</div>
+												</div>
+											</div>
+										<?php } ?>
+									</div>
+								</div>
+							</div>
+						<?php } ?>
 						<div class="gerenric_white_box">
 							<div class="gerenric_product full_column">
 								<h1 class="pd_heading">Meist verkaufte Produkte</h1>

@@ -93,6 +93,13 @@ $cu = 'active';
                 <a href="manage_admin_users.php" title="Benutzerverwaltung Management" ><span class="material-icons icon">admin_panel_settings</span><span class="text">Benutzerverwaltung</span></a>
             </li>
             <li class="menu-item">
+                <a href="javascript:void(0);" class="menu-link accordion <?php echo ( $pg == 'manage_blog_category' || $pg == 'manage_blog') ? $cu : ''; ?>"><span class="material-icons icon">article</span> <span class="text">Blog</span></a>
+                <ul class="sub-menu panel" <?php echo ( $pg == 'manage_blog_category' || $pg == 'manage_blog') ? $c : ''; ?>>
+                    <li><a href="manage_blog_category.php" title="Blog Category Management" ><span class="text" >Blog Category</span></a></li>
+                    <li><a href="manage_blog.php" title="Blog Management" ><span class="text" >Blog</span></a></li>
+                </ul>
+            </li>
+            <li class="menu-item">
                 <a href="javascript:void(0);" class="menu-link accordion <?php echo ( $pg == 'manage_banner' || $pg == 'manage_site_setting' || $pg == 'manage_footer_sections' || $pg == 'manage_content' || $pg == 'manage_content_section' || $pg == 'manage_social_media_links') ? $cu : ''; ?>"><span class="material-icons icon">settings</span> <span class="text">CMS</span></a>
                 <ul class="sub-menu panel" <?php echo ( $pg == 'manage_banner' || $pg == 'manage_site_setting' || $pg == 'manage_footer_sections' || $pg == 'manage_content' || $pg == 'manage_content_section' || $pg == 'manage_social_media_links') ? $c : ''; ?>>
                     <li><a href="manage_banner.php" title="Banner Management" ><span class="text" >Banner</span></a></li>
