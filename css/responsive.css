@@ -93,8 +93,6 @@
     .about_page .about_block .about_br .about_detail{width: calc(100% - 250px); }
     .appointment_booking .appointment_row .appointment_col{width: 100%;}
     .appointment_date_booking .appointment_section1 .appointment_col{width: 50%; padding: 8px;}
-    .contact_page .contact_col{width: 100%; padding: 0px; margin-bottom: 20px;}
-    .contact_block h3{font-size: 18px;}
     .grnc_tabnav_tabs > li{width: 100%;}
     .new_shopping_list_page .shopping_list_left{width: 100%; padding-bottom: 10px; margin-bottom: 30px; border-bottom: 1px solid #ccc;}
     .new_shopping_list_page .shopping_list_right {width: calc(100% - 0px);padding-left: 0px;}
@@ -971,3 +969,153 @@
         min-width: 34px !important;
     }
 }
+
+/* === CONTACT PAGE RESPONSIVE START === */
+@media screen and (max-width: 1024px) {
+    .contact_main_grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .contact_faq_grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact_location_grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .contact_page {
+        padding: 24px 0 44px;
+    }
+
+    .contact_container {
+        padding: 0 16px;
+    }
+
+    .contact_hero {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        margin-bottom: 36px;
+    }
+
+    .contact_hero_left,
+    .contact_hero_right {
+        max-width: 100%;
+    }
+
+    .contact_hero_left h1 {
+        font-size: 30px;
+        margin-bottom: 12px;
+    }
+
+    .contact_hero_lead {
+        font-size: 14px;
+        margin-bottom: 18px;
+    }
+
+    .contact_hero_actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .contact_hero_btn {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Direct Contact Table -> Mobile Stacked Cards */
+    .contact_directory_card {
+        border: none;
+        background: transparent;
+        border-radius: 0;
+    }
+
+    .contact_directory_header {
+        display: none;
+    }
+
+    .contact_directory_list {
+        gap: 10px;
+    }
+
+    .contact_directory_row {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 14px 16px;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 6px;
+        background-color: #f8fafc !important;
+    }
+
+    .cd_col_dept {
+        padding-right: 0;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 14px;
+    }
+
+    .cd_col_email,
+    .cd_col_phone {
+        display: grid;
+        grid-template-columns: 78px 1fr;
+        align-items: center;
+        padding-right: 0;
+        font-size: 13.5px;
+    }
+
+    .cd_col_email::before,
+    .cd_col_phone::before {
+        content: attr(data-label);
+        font-size: 12.5px;
+        color: #64748b;
+        font-weight: 400;
+    }
+
+    .contact_faq_grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .contact_hours_grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .contact_hours_card {
+        padding: 16px;
+    }
+
+    /* Location section: Map on top, Address & Buttons below on mobile */
+    .contact_location_grid {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .contact_location_map {
+        order: -1;
+    }
+
+    .cli_buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .cli_btn_primary {
+        flex: 1 1 auto;
+    }
+
+    .cli_btn_outline {
+        flex: 0 0 auto;
+    }
+}
+/* === CONTACT PAGE RESPONSIVE END === */

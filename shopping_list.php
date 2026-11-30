@@ -27,6 +27,13 @@ if (isset($_REQUEST['deletewishlist'])) {
 	mysqli_query($GLOBALS['conn'], "DELETE FROM wishlist WHERE wl_id = " . $_REQUEST['wl_id']) or die(mysqli_error($_REQUEST['conn']));
 	header("Location: einkaufslisten/3");
 }
+if (isset($_REQUEST['btnDeleteShoppingList']) || isset($_REQUEST['deleteshoppinglist'])) {
+	$sl_id = intval($_REQUEST['sl_id']);
+	mysqli_query($GLOBALS['conn'], "DELETE FROM wishlist WHERE sl_id = '" . $sl_id . "' AND user_id = '" . $_SESSION["UID"] . "'") or die(mysqli_error($GLOBALS['conn']));
+	mysqli_query($GLOBALS['conn'], "DELETE FROM shopping_list WHERE sl_id = '" . $sl_id . "' AND user_id = '" . $_SESSION["UID"] . "'") or die(mysqli_error($GLOBALS['conn']));
+	header("Location: einkaufslisten/3");
+	exit;
+}
 include("includes/message.php");
 ?>
 <!doctype html>
@@ -61,6 +68,37 @@ include("includes/message.php");
 			});
 		});
 	</script>
+	<style>
+		.create_list_content .create_list_heading .create_list_close,
+		.create_list_content .create_list_heading .delete_list_close {
+			position: absolute;
+			top: 16px;
+			right: 20px;
+			cursor: pointer;
+		}
+		.grnc_tabnav_tabs > li > a {
+			align-items: center;
+		}
+		.grnc_tabnav_tabs > li > a .delete_list_trigger {
+			color: #333;
+			font-size: 16px;
+			padding: 2px 6px;
+			border-radius: 4px;
+			transition: color 0.2s ease, background-color 0.2s ease;
+		}
+		.grnc_tabnav_tabs > li > a .delete_list_trigger:hover {
+			color: #c50000;
+			background-color: rgba(0, 0, 0, 0.08);
+		}
+		.delete_list_popup {
+			display: none;
+		}
+		.delete_list_popup .create_list_content p {
+			font-size: 14px;
+			line-height: 1.5;
+			margin-bottom: 10px;
+		}
+	</style>
 </head>
 
 <body>
@@ -71,7 +109,7 @@ include("includes/message.php");
 		<!--LOCATION_POPUP_END-->
 
 		<!--CREATE_LIST_POPUP_START-->
-		<div class="create_list_popup">
+		<div class="create_list_popup" id="create_list_modal">
 			<div class="inner_popup">
 				<form class="create_list_content" name="frm" id="frmaddress" method="post" action="<?php print($_SERVER['PHP_SELF'] . "?" . $_SERVER['QUERY_STRING']); ?>" role="form" enctype="multipart/form-data">
 					<div class="create_list_heading">Liste erstellen <div class="create_list_close"><i class="fa fa-times"></i></div>
@@ -88,6 +126,25 @@ include("includes/message.php");
 			</div>
 		</div>
 		<!--CREATE_LIST_POPUP_END-->
+
+		<!--DELETE_LIST_POPUP_START-->
+		<div class="create_list_popup delete_list_popup" id="delete_list_modal">
+			<div class="inner_popup">
+				<form class="create_list_content" name="frm_delete_list" id="frm_delete_list" method="post" action="<?php print($_SERVER['PHP_SELF'] . "?" . $_SERVER['QUERY_STRING']); ?>" role="form">
+					<div class="create_list_heading">Liste löschen <div class="delete_list_close"><i class="fa fa-times"></i></div>
+					</div>
+					<div class="create_list_content_inner">
+						<input type="hidden" name="sl_id" id="delete_sl_id" value="">
+						<p>Sind Sie sicher, dass Sie die Liste <strong id="delete_sl_title"></strong> und alle darin enthaltenen Artikel löschen möchten?</p>
+						<div class="create_button">
+							<button class="gerenric_btn" type="submit" name="btnDeleteShoppingList">Löschen</button>
+							<div class="gerenric_btn delete_list_close">Abbrechen</div>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+		<!--DELETE_LIST_POPUP_END-->
 
 		<!--HEADER_SECTION_START-->
 		<?php include("includes/navigation.php"); ?>
@@ -128,6 +185,7 @@ include("includes/message.php");
 											<li <?php print(($count == 1) ? 'class="active"' : ''); ?>>
 												<a href="#tab<?php print($row1->sl_id); ?>">
 													<div class="tab_title"><?php print($row1->sl_title); ?></div>
+													<span class="delete_list_trigger" data-id="<?php print($row1->sl_id); ?>" data-title="<?php print(htmlspecialchars($row1->sl_title, ENT_QUOTES, 'UTF-8')); ?>" title="Liste löschen"><i class="fa fa-trash"></i></span>
 													<!--<div class="tab_private"><?php print(($_SESSION["Utype"] == 3) ? 'Privatkunde' : 'Geschäftskunde'); ?></div>-->
 												</a>
 											</li>
@@ -165,7 +223,7 @@ include("includes/message.php");
 										while ($row2 = mysqli_fetch_object($rs2)) {
 											$count++;
 									?>
-											<div class="list_porduct <?php print(($count == 1) ? 'active' : 'hide'); ?>" id="tab<?php print($row2->sl_id); ?>">
+											<div class="list_porduct list_class <?php print(($count == 1) ? 'active' : 'hide'); ?>" id="tab<?php print($row2->sl_id); ?>">
 												<div class="gerenric_product">
 													<div class="gerenric_product_inner">
 														<?php
@@ -419,14 +477,34 @@ include("includes/message.php");
 	$(window).load(function() {
 		/*2 popup 1 hide 1 show*/
 		$(".create_list_trigger").click(function() {
-			$('.create_list_popup').show();
-			$('.create_list_popup').resize();
+			$('#create_list_modal').show();
+			$('#create_list_modal').resize();
 			$('body').css({
 				'overflow': 'hidden'
 			});
 		});
 		$('.create_list_close').click(function() {
-			$('.create_list_popup').hide();
+			$('#create_list_modal').hide();
+			$('body').css({
+				'overflow': 'inherit'
+			});
+		});
+
+		$(".delete_list_trigger").click(function(event) {
+			event.preventDefault();
+			event.stopPropagation();
+			var sl_id = $(this).attr("data-id");
+			var sl_title = $(this).attr("data-title");
+			$("#delete_sl_id").val(sl_id);
+			$("#delete_sl_title").text('"' + sl_title + '"');
+			$('#delete_list_modal').show();
+			$('#delete_list_modal').resize();
+			$('body').css({
+				'overflow': 'hidden'
+			});
+		});
+		$('.delete_list_close').click(function() {
+			$('#delete_list_modal').hide();
 			$('body').css({
 				'overflow': 'inherit'
 			});
