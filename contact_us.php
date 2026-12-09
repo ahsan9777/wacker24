@@ -337,14 +337,17 @@ include("includes/message.php");
 										<label for="cu_subject">Thema <span>*</span></label>
 										<select class="cmf_input cmf_select" name="cu_subject" id="cu_subject" required>
 											<option value="" <?php print((($cu_subject == '' || $cu_subject == 'Bitte auswählen' || $cu_subject == 'Bitte Thema auswählen') ? 'selected' : '')); ?>>Bitte Thema auswählen</option>
-											<option value="Bestellung" <?php print((($cu_subject === 'Bestellung') ? 'selected' : '')); ?>>Bestellung</option>
-											<option value="Fragen zu Lieferzeit/Produkt" <?php print((($cu_subject == 'Fragen zu Lieferzeit/Produkt') ? 'selected' : '')); ?>>Fragen zu Lieferzeit/Produkt</option>
-											<option value="Retouren/Rücknahme" <?php print((($cu_subject === 'Retouren/Rücknahme') ? 'selected' : '')); ?>>Retouren/Rücknahme</option>
-											<option value="Mein Benutzerkonto" <?php print((($cu_subject == 'Mein Benutzerkonto') ? 'selected' : '')); ?>>Mein Benutzerkonto</option>
-											<option value="Persönliche Daten anfordern" <?php print((($cu_subject == 'Persönliche Daten anfordern') ? 'selected' : '')); ?>>Persönliche Daten anfordern</option>
-											<option value="Löschung persönlicher Daten anfordern" <?php print((($cu_subject == 'Löschung persönlicher Daten anfordern') ? 'selected' : '')); ?>>Löschung persönlicher Daten anfordern</option>
-											<option value="Technische Störung" <?php print((($cu_subject == 'Technische Störung') ? 'selected' : '')); ?>>Technische Störung</option>
-											<option value="Sonstiges" <?php print((($cu_subject == 'Sonstiges') ? 'selected' : '')); ?>>Sonstiges</option>
+											<option value="Lieferung & Versand" <?php print( (($cu_subject == 'Lieferung & Versand')? 'selected' : '') ); ?> >Lieferung & Versand</option>
+											<option value="Reklamation & Rückgabe" <?php print( (($cu_subject == 'Reklamation & Rückgabe')? 'selected' : '') ); ?> >Reklamation & Rückgabe</option>
+											<option value="Produktanfrage & Beratung" <?php print( (($cu_subject == 'Produktanfrage & Beratung')? 'selected' : '') ); ?> >Produktanfrage & Beratung</option>
+											<option value="Angebot anfordern" <?php print( (($cu_subject == 'Angebot anfordern')? 'selected' : '') ); ?> >Angebot anfordern</option>
+											<option value="Dienstleistungsanfrage" <?php print( (($cu_subject == 'Dienstleistungsanfrage')? 'selected' : '') ); ?> >Dienstleistungsanfrage</option>
+											<option value="Technischer Support & Wartung" <?php print( (($cu_subject == 'Technischer Support & Wartung')? 'selected' : '') ); ?> >Technischer Support & Wartung</option>
+											<option value="Terminvereinbarung" <?php print( (($cu_subject == 'Terminvereinbarung')? 'selected' : '') ); ?> >Terminvereinbarung</option>
+											<option value="Kundenkonto & Datenänderung" <?php print( (($cu_subject == 'Kundenkonto & Datenänderung')? 'selected' : '') ); ?> >Kundenkonto & Datenänderung</option>
+											<option value="Datenauskunft anfordern" <?php print( (($cu_subject == 'Datenauskunft anfordern')? 'selected' : '') ); ?> >Datenauskunft anfordern</option>
+											<option value="Datenlöschung beantragen" <?php print( (($cu_subject == 'Datenlöschung beantragen')? 'selected' : '') ); ?> >Datenlöschung beantragen</option>
+											<option value="Allgemeine Anfrage" <?php print( (($cu_subject == 'Allgemeine Anfrage')? 'selected' : '') ); ?> >Allgemeine Anfrage</option>
 										</select>
 									</div>
 
@@ -355,6 +358,16 @@ include("includes/message.php");
 
 									<div class="cmf_privacy_note">
 										Informationen zur Verarbeitung Ihrer Angaben finden Sie in unserer <a href="datenschutz">Datenschutzerklärung</a>.
+									</div>
+
+									<div class="cmf_group">
+										<?php
+											$digits = 4;
+											$confirm_code = rand(pow(10, $digits - 1), pow(10, $digits) - 1);
+										?>
+										<div class="form_label">Bitte Bestätigungscode eingeben: <?php print($confirm_code); ?></div>
+										<input type="hidden" name="confirm_code" id="confirm_code" value="<?php print($confirm_code); ?>">
+										<div class="form_field"><input type="text" class="gerenric_input" name="reconfirm_code" id="reconfirm_code" maxlength="4" required autocomplete="off" onKeyPress="if(this.value.length==4) return false;" ></div>
 									</div>
 
 									<button class="cmf_submit_btn" type="submit" name="btn_contactus">
@@ -378,7 +391,7 @@ include("includes/message.php");
 
 						<div class="contact_faq_grid">
 							<!-- Card 1 -->
-							<a href="bestellungen" class="contact_faq_card">
+							<a href="bestellstatus" class="contact_faq_card">
 								<div class="cfc_icon">
 									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
 								</div>
@@ -392,7 +405,7 @@ include("includes/message.php");
 							</a>
 
 							<!-- Card 2 -->
-							<a href="agb" class="contact_faq_card">
+							<a href="versand-lieferung" class="contact_faq_card">
 								<div class="cfc_icon">
 									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
 								</div>
@@ -406,7 +419,7 @@ include("includes/message.php");
 							</a>
 
 							<!-- Card 3 -->
-							<a href="widerrufsbelehrung" class="contact_faq_card">
+							<a href="rueckgabe-reklamation" class="contact_faq_card">
 								<div class="cfc_icon">
 									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
 								</div>
@@ -420,7 +433,7 @@ include("includes/message.php");
 							</a>
 
 							<!-- Card 4 -->
-							<a href="agb" class="contact_faq_card">
+							<a href="zahlungsarten" class="contact_faq_card">
 								<div class="cfc_icon">
 									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
 								</div>
@@ -434,7 +447,7 @@ include("includes/message.php");
 							</a>
 
 							<!-- Card 5 -->
-							<a href="#standort-anfahrt" class="contact_faq_card">
+							<a href="abholung-fachmarkt" class="contact_faq_card">
 								<div class="cfc_icon">
 									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
 								</div>
@@ -448,7 +461,7 @@ include("includes/message.php");
 							</a>
 
 							<!-- Card 6 -->
-							<a href="mailto:technik@wacker24.de" class="contact_faq_card">
+							<a href="serviceannahme-werkstatt" class="contact_faq_card">
 								<div class="cfc_icon">
 									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
 								</div>
@@ -476,7 +489,7 @@ include("includes/message.php");
 							</a>
 
 							<!-- Card 8 -->
-							<a href="benutzerprofile" class="contact_faq_card">
+							<a href="kundenkonto-vorteile" class="contact_faq_card">
 								<div class="cfc_icon">
 									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
 								</div>
@@ -568,7 +581,7 @@ include("includes/message.php");
 								</p>
 								<p class="cli_parking">Kostenlose Kundenparkplätze stehen direkt am Fachmarkt zur Verfügung.</p>
 								<div class="cli_buttons">
-									<a href="#oeffnungszeiten" class="cli_btn cli_btn_primary">
+									<a href="https://www.google.com/search?q=Wacker+B%C3%BCrocenter+GmbH&stick=H4sIAAAAAAAA_-NgU1I1qDAxtzQzsUi1NEtKTDO1MDG1MqhIs7A0TDNLsUw2TDJKtbAwWsQqHp6YnJ1apOB0eE9RfnJqXgmQ7Z6b5AEAXjAIjkMAAAA&hl=de&mat=Cbh_72XHVzSBElYBzAmVZpk6LuUoYGdKpP_dgiIOHPlBWKOUw8mem6oQjYsZCpqhJ69K_gTOC_W275QYIs9H_oeTv8Y4nqXPuwZit-IuRMfxj_epiUFZQNQRcOxtVpG4Ww&authuser=0&ved=1t:350944" target="_blank" class="cli_btn cli_btn_primary">
 										<span>Öffnungszeiten &amp; Anfahrt</span>
 										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
 									</a>
