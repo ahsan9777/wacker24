@@ -373,9 +373,11 @@ $sortby_array = array("Sortieren nach", "Preis absteigend", "Preis aufsteigend",
 				} else {
 					$("#btn_load_spinner").hide();
 					$("#search_product_inner_spinner").hide();
-					$("#search_product_counter").text(0);
-				    $("#search_product_inner_page").val(0);
-					$("#search_product_inner").append(obj.search_product_inner);
+					//$("#search_product_counter").text(0);
+				    //$("#search_product_inner_page").val(0);
+					if(obj.counter == 0){
+						$("#search_product_inner").html(obj.search_product_inner);
+					}
 				}
 				//genaric_javascript();
 			},

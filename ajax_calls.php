@@ -666,7 +666,7 @@ if (isset($_REQUEST['action'])) {
             $feature_show = "";
             $count = 3;
             //$Query1 = "SELECT * FROM products_feature AS pf WHERE pf.pf_fvalue_details = 'FILTER' AND pf.pf_fname IN ('Papierformat', 'Verwendung für Produkt', 'max. Gewicht des Nutzers', 'Farbe der Rückenlehne', 'Farbe der Sitzfläche') AND pf.supplier_id " . $Sidefilter_featurewhere . " GROUP BY pf.pf_fname ORDER BY pf.pf_forder ASC";
-            $Query1 = "SELECT * FROM products_feature AS pf WHERE pf.pf_fvalue_details = 'FILTER' AND pf.pf_fname IN ('Farbe', 'Rückenbreite', 'Maße', 'Made in Germany', 'Werkstoff', 'Für Papierformat', 'Zertifikat/Zulassung', 'max. Anzahl der Blätter', 'Rückenschild', 'Papierformat', 'Verwendung für Produkt', 'max. Gewicht des Nutzers', 'Farbe der Rückenlehne', 'Farbe der Sitzfläche') AND pf.supplier_id " . $Sidefilter_featurewhere . " GROUP BY pf.pf_fname ORDER BY pf.pf_forder ASC";
+            $Query1 = "SELECT * FROM products_feature AS pf WHERE pf.pf_fvalue_details = 'FILTER' AND pf.pf_fname IN ('Farbe', 'Rückenbreite', 'Maße', 'Made in Germany', 'Werkstoff', 'Für Papierformat', 'Zertifikat/Zulassung', 'max. Anzahl der Blätter', 'Rückenschild', 'Papierformat', 'Grammatur', 'max. Gewicht des Nutzers', 'Farbe der Rückenlehne', 'Farbe der Sitzfläche') AND pf.supplier_id " . $Sidefilter_featurewhere . " GROUP BY pf.pf_fname ORDER BY pf.pf_forder ASC";
             //print($Query1);die();
             $rs1 = mysqli_query($GLOBALS['conn'], $Query1);
             if ($rs1 && mysqli_num_rows($rs1) > 0) {
@@ -2326,6 +2326,7 @@ $search_product_inner .= '<div class="pd_btn">
                 $retValue = array(
                     "status" => "0",
                     "message" => "Record nor found!",
+                    "counter" => $counter,
                     "search_product_inner" => "<p class='txt_align_center'>Leerer Eintrag!</p>"
                 );
             }

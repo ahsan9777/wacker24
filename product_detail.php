@@ -74,7 +74,7 @@ if (mysqli_num_rows($rs) > 0) {
 	$pro_udx_seo_internetbezeichung_params_de = $row->pro_udx_seo_internetbezeichung_params_de;
 	$pro_udx_seo_epag_title = $row->pro_udx_seo_epag_title;
 	$pro_udx_seo_epag_title_params_de = $row->pro_udx_seo_epag_title_params_de;
-	$page_title = $pro_udx_seo_epag_title.' | Wacker Buerocenter';
+	$page_title = $pro_udx_seo_epag_title.' | Wacker';
 	$pro_description_short = $row->pro_description_short;
 	$pro_description_long = $row->pro_description_long;
 	$pro_description_long_schema = addslashes(str_replace(array("-", '"'), "", strip_tags($pro_description_long)));
@@ -370,7 +370,7 @@ include("includes/message.php");
 
 				"description": "<?php print($pro_description_long_schema); ?>",
 
-				"sku": "<?php print($pro_ean); ?>",
+				"sku": "<?php print($pro_id); ?>",
 
 				"mpn": "<?php print($pro_ean); ?>",
 
@@ -792,7 +792,7 @@ include("includes/message.php");
 						</div>
 						<div class="product_right">
 							<div class="product_col1">
-								<h1> <?php print($pro_udx_seo_internetbezeichung); ?> </h1>
+								<h1> <?php print($pro_description_short); ?> </h1>
 								<?php
 								$count = 0;
 								if ($pro_udx_seo_epag_id > 0) {
@@ -849,7 +849,7 @@ include("includes/message.php");
 								<?php
 									}
 								} ?>
-								<h4> <?php print($pro_description_short); ?> </h4>
+								<!--<h4> <?php //print($pro_description_short); ?> </h4>-->
 								<?php
 								if (!empty($pg_mime_source_url_logo)) {
 									print('<a href = "'.$GLOBALS['siteURL'].'marken/'.$manf_name_params.'"><img src="' . get_image_link(75, $pg_mime_source_url_logo) . '" alt="logo"></a>');
