@@ -123,7 +123,8 @@
     .product_category .pd_card{width: 50%;}
     .location_popup > .inner_popup{max-width: 90%; margin: auto;}
     .my_order_page .my_order_box .my_order_box_inner .order_image{width: 150px; margin: auto; margin-bottom: 20px;}
-    .my_order_page .my_order_box .my_order_box_inner .order_detail{width: calc(100% - 0px); padding-left: 0px;}
+    .my_order_page .my_order_box .my_order_box_inner .order_detail{flex: 0 0 100%; width: 100%; padding-left: 0px; padding-right: 0px;}
+    .my_order_page .my_order_box .my_order_box_inner .order_btn_container{width: 100%; margin-left: 0; margin-top: 10px;}
     .my_personal_page .my_personal_inner{margin: 0px;}
     .my_personal_page .my_personal_card{width: calc(100% - 0px); margin: 10px 0px;}
     .about_page .about_block .about_br .about_image{width: 100%;}
