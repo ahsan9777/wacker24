@@ -316,16 +316,19 @@ $sortby_array = array("Sortieren nach", "Preis absteigend", "Preis aufsteigend",
 
 	$(window).scroll(function () {
 
+		let lastProduct = $("#search_product_inner .pd_card").last();
+		if (lastProduct.length === 0) return;
+
 		let scrollTop = $(window).scrollTop();
 		let windowHeight = $(window).height();
-		let documentHeight = $(document).height();
+		let lastProductBottom = lastProduct.offset().top + lastProduct.outerHeight();
 
-		// Trigger when 150px near bottom
-		if (scrollTop + windowHeight >= documentHeight - 400 && !loading) {
+		// Trigger when scrolled to the bottom of the last product
+		if (scrollTop + windowHeight >= lastProductBottom && !loading) {
 
 			loading = true;
 
-			//console.log("Near bottom - load more");
+			//console.log("Reached bottom of last product - load more");
 
 			search_product_inner();
 		}
